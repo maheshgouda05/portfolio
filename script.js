@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <span style="font-size: 0.82rem; opacity: 0.95; display: inline-block; margin-top: 4px;">
           Click the button below to send directly via your mail client to <strong>maheshbasarakod05@gmail.com</strong>:
         </span><br>
-        <a href="${mailtoUrl}" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 18px; background: #0ea5e9; color: #0e1217; font-weight: 700; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">
+        <a href="${mailtoUrl}" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 18px; background: #2563eb; color: #ffffff; font-weight: 600; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">
           <span>Open Email Client &amp; Send</span>
           <span>↗</span>
         </a>

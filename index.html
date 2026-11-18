@@ -34,28 +34,7 @@
 
 <body>
 
-  <!-- Ambient Glowing Background & Interactive Matrix -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="glow-orb glow-orb-1"></div>
-    <div class="glow-orb glow-orb-2"></div>
-    <div class="glow-orb glow-orb-3"></div>
-    <div class="grid-overlay"></div>
-    <div class="noise-overlay"></div>
-    <!-- Flowing Spline Curves -->
-    <svg class="spline-svg" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="splineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="hsl(199, 89%, 48%)" stop-opacity="0" />
-          <stop offset="50%" stop-color="hsl(199, 89%, 48%)" stop-opacity="0.8" />
-          <stop offset="100%" stop-color="hsl(160, 84%, 39%)" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <path d="M-100,380 Q400,280 650,480 T1300,380 T1900,480" stroke="url(#splineGradient)" stroke-width="1.2"
-        fill="none" class="animate-spline-1" />
-      <path d="M-100,520 Q320,400 520,600 T1150,480 T1750,580" stroke="url(#splineGradient)" stroke-width="0.8"
-        fill="none" class="animate-spline-2" />
-    </svg>
-  </div>
+
 
   <!-- ==========================================================================
        MOBILE TOP HEADER (Visible on screens < 1024px)
@@ -71,6 +50,24 @@
           <span class="mobile-brand-name">Mahesh Basarkhoda</span>
           <span class="mobile-brand-role">CSE (Data Science)</span>
         </div>
+      </div>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="desktop-nav-menu" aria-label="Main Navigation">
+        <a href="#about" class="desktop-nav-link dock-link active" data-section="about">About</a>
+        <a href="#skills" class="desktop-nav-link dock-link" data-section="skills">Skills</a>
+        <a href="#projects" class="desktop-nav-link dock-link" data-section="projects">Projects</a>
+        <a href="#activities" class="desktop-nav-link dock-link" data-section="activities">Activities</a>
+        <a href="#contact" class="desktop-nav-link dock-link" data-section="contact">Contact</a>
+      </nav>
+
+      <!-- Desktop Header Actions -->
+      <div class="desktop-header-actions">
+        <div class="header-status-pill" title="Open for roles and internships">
+          <span class="pulse-emerald"></span>
+          <span class="status-text font-mono">Available for projects</span>
+        </div>
+        <a href="#contact" class="btn-header-cta">Get In Touch</a>
       </div>
 
       <button type="button" class="mobile-hamburger-btn" id="mobile-menu-toggle" aria-label="Toggle navigation drawer"
@@ -123,110 +120,8 @@
     </nav>
   </header>
 
-  <!-- ==========================================================================
-       LEFT FIXED PROFILE SIDEBAR (Visible on screens >= 1024px)
-  ========================================================================== -->
-  <aside class="desktop-sidebar" id="desktop-sidebar" aria-label="Profile Sidebar">
-    <div class="sidebar-top-bar">
-      <!-- Monogram Gradient Badge -->
-      <div class="brand-monogram-box">
-        <span class="monogram-text">MB</span>
-      </div>
-
-      <!-- Live Project Availability Pill -->
-      <div class="status-pill" title="Open for roles and internships">
-        <span class="pulse-emerald"></span>
-        <span class="status-text font-mono">Available for projects</span>
-      </div>
-    </div>
-
-    <!-- Profile Image Card with Futuristic Glow Frame -->
-    <div class="profile-card-container">
-      <div class="profile-frame">
-        <picture>
-          <source srcset="assets/images/profile.webp" type="image/webp">
-          <img src="assets/images/profile.jpg" alt="Mahesh Basarkhoda" class="profile-img" width="192" height="224"
-            loading="eager">
-        </picture>
-      </div>
-      <div class="profile-badge-pill">
-        <span class="badge-tag font-mono">CSE • DATA SCIENCE</span>
-      </div>
-    </div>
-
-    <!-- Identity & Roles -->
-    <div class="sidebar-identity">
-      <h2 class="sidebar-name">Mahesh Basarkhoda</h2>
-      <p class="sidebar-subtitle">Backend Developer • Data Science</p>
-      <p class="sidebar-institution font-mono">MVJ College of Engineering, Bengaluru</p>
-    </div>
-
-    <!-- Key Metadata Rows -->
-    <div class="sidebar-meta-list">
-      <a href="mailto:maheshbasarakod05@gmail.com" class="meta-row meta-link group" title="Send email">
-        <div class="meta-icon-box bg-primary-10 text-primary">
-          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-        </div>
-        <span class="meta-val group-hover:underline">maheshbasarakod05@gmail.com</span>
-      </a>
-
-      <div class="meta-row">
-        <div class="meta-icon-box bg-secondary-10 text-secondary">
-          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-        </div>
-        <span class="meta-val">Bengaluru, India</span>
-      </div>
-    </div>
-
-    <!-- Social Icon Channels -->
-    <div class="sidebar-socials">
-      <a href="https://www.linkedin.com/in/mahesh-gouda-3745a0323/" target="_blank" rel="noopener noreferrer"
-        class="social-circle" title="LinkedIn Profile" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-        </svg>
-      </a>
-
-      <a href="https://github.com/maheshgouda05" target="_blank" rel="noopener noreferrer" class="social-circle"
-        title="GitHub Profile" aria-label="GitHub">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-        </svg>
-      </a>
-
-      <a href="https://wa.me/919964073064" target="_blank" rel="noopener noreferrer" class="social-circle"
-        title="WhatsApp Direct" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path
-            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.07c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.12.11-3.62-.91-3.19-1.31-5.23-4.57-5.39-4.78-.16-.21-1.3-1.73-1.3-3.3 0-1.57.82-2.34 1.11-2.66.29-.32.64-.4.85-.4.21 0 .43.01.62.01.2 0 .47-.08.73.56.27.67.92 2.27 1 2.43.08.17.13.36.03.57-.1.21-.16.34-.31.52-.16.18-.34.4-.48.54-.16.16-.33.33-.14.65.19.32.84 1.38 1.8 2.24 1.24 1.1 2.28 1.44 2.61 1.6.32.16.51.13.7-.08.19-.21.82-.96 1.04-1.28.22-.32.44-.27.73-.16.29.11 1.86.88 2.18 1.04.32.16.54.24.62.38.08.14.08.82-.16 1.5z" />
-        </svg>
-      </a>
-    </div>
-
-    <!-- Bottom Action CTA -->
-    <a href="#contact" class="sidebar-cta-btn group">
-      <span class="cta-label">Initiate Connect</span>
-      <div class="cta-arrow-box group-hover:scale-110">
-        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <path d="M5 12h14" />
-          <path d="m12 5 7 7-7 7" />
-        </svg>
-      </div>
-    </a>
-  </aside>
-
-  <!-- ==========================================================================
-       RIGHT FLOATING NAVIGATION DOCK (Visible on screens >= 1024px)
-  ========================================================================== -->
-  <nav class="floating-dock hidden lg:block" id="floating-dock" aria-label="Section Quick Navigation">
+  <!-- Quick Navigation Dock (Preserved for compatibility) -->
+  <nav class="floating-dock hidden lg:block" id="floating-dock" aria-label="Section Quick Navigation" style="display: none;">
     <div class="dock-inner">
       <!-- About (First Navigation Item) -->
       <a href="#about" class="dock-link active" data-section="about" aria-label="About Section">
@@ -282,7 +177,7 @@
   </nav>
 
   <!-- ==========================================================================
-       MAIN VIEWPORT CONTAINER (lg:ml-96 lg:mr-24)
+       MAIN VIEWPORT CONTAINER
   ========================================================================== -->
   <main class="main-content" id="main-content">
 
@@ -293,65 +188,169 @@
          [01] ABOUT ME / PROFILE SECTION (Default First Section)
     ========================================================================== -->
     <section id="about" class="content-section about-hero-section">
-      <!-- Status Clock Bar -->
-      <div class="hero-status-row">
-        <span class="status-city font-mono">Bangalore, India • <span id="live-time">16:00:00</span></span>
-      </div>
+      <div class="hero-two-column-grid">
+        <div class="hero-intro-column">
+          <!-- Status Clock Bar -->
+          <div class="hero-status-row">
+            <span class="status-city font-mono">Bangalore, India • <span id="live-time">16:00:00</span></span>
+          </div>
 
-      <!-- Tagline Pill -->
-      <div class="section-tag-row">
-        <svg class="icon-sm icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10" />
-          <path d="M12 16v-4" />
-          <path d="M12 8h.01" />
-        </svg>
-        <span class="tag-label font-mono">ABOUT ME &amp; PROFILE</span>
-      </div>
+          <!-- Tagline Pill -->
+          <div class="section-tag-row">
+            <svg class="icon-sm icon-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+            <span class="tag-label font-mono">ABOUT ME &amp; PROFILE</span>
+          </div>
 
-      <!-- Main Headline with Cyberpunk Gradient -->
-      <h1 class="hero-headline">
-        <span class="headline-light">Architecting Quality</span>
-        <br>
-        <span class="headline-gradient">Through Data &amp; Code</span>
-      </h1>
+          <!-- Main Headline with Cyberpunk Gradient -->
+          <h1 class="hero-headline">
+            <span class="headline-light">Architecting Quality</span>
+            <br>
+            <span class="headline-gradient">Through Data &amp; Code</span>
+          </h1>
 
-      <!-- Dynamic Role Highlight -->
-      <div class="role-typewriter-wrap font-mono">
-        <span class="typewriter-prefix">&gt;</span>
-        <span class="typewriter-text" id="role-typewriter">Data Science &amp; Machine Learning</span>
-        <span class="typewriter-cursor">|</span>
-      </div>
+          <!-- Dynamic Role Highlight -->
+          <div class="role-typewriter-wrap font-mono">
+            <span class="typewriter-prefix">&gt;</span>
+            <span class="typewriter-text" id="role-typewriter">Data Science &amp; Machine Learning</span>
+            <span class="typewriter-cursor">|</span>
+          </div>
 
-      <!-- Hero Lead Paragraph -->
-      <p class="hero-bio-lead">
-        Third-year Computer Science Engineering student specializing in <strong class="text-primary">Data Science</strong> at
-        <strong class="text-foreground">MVJ College of Engineering, Bengaluru</strong>. Building the bridge between
-        <span class="text-primary font-medium">high-performance backend systems</span> and
-        <span class="text-secondary font-medium">autonomous data intelligence</span>.
-      </p>
+          <!-- Hero Lead Paragraph -->
+          <p class="hero-bio-lead">
+            Third-year Computer Science Engineering student specializing in <strong class="text-primary">Data Science</strong> at
+            <strong class="text-foreground">MVJ College of Engineering, Bengaluru</strong>. Building the bridge between
+            <span class="text-primary font-medium">high-performance backend systems</span> and
+            <span class="text-secondary font-medium">autonomous data intelligence</span>.
+          </p>
 
-      <!-- Focus Tech Pills -->
-      <div class="hero-pills-wrap">
-        <span class="tech-chip">Data Science</span>
-        <span class="tech-chip">Machine Learning</span>
-        <span class="tech-chip">FastAPI &amp; Node.js</span>
-        <span class="tech-chip">Computer Vision (OpenCV)</span>
-        <span class="tech-chip">MongoDB &amp; Firebase</span>
-        <span class="tech-chip">Predictive Analytics</span>
-      </div>
+          <!-- Focus Tech Pills -->
+          <div class="hero-pills-wrap">
+            <span class="tech-chip">Data Science</span>
+            <span class="tech-chip">Machine Learning</span>
+            <span class="tech-chip">FastAPI &amp; Node.js</span>
+            <span class="tech-chip">Computer Vision (OpenCV)</span>
+            <span class="tech-chip">MongoDB &amp; Firebase</span>
+            <span class="tech-chip">Predictive Analytics</span>
+          </div>
 
-      <!-- Action Buttons -->
-      <div class="hero-actions-row">
-        <a href="#projects" class="btn-primary">
-          <span>Explore Projects</span>
-          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-        <a href="#contact" class="btn-outline">
-          <span>Get In Touch</span>
-        </a>
+          <!-- Action Buttons -->
+          <div class="hero-actions-row">
+            <a href="#projects" class="btn-primary">
+              <span>Explore Projects</span>
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#contact" class="btn-outline">
+              <span>Get In Touch</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-profile-column">
+          <!-- Profile Card -->
+          <aside class="desktop-sidebar" id="desktop-sidebar" aria-label="Profile Sidebar">
+            <div class="sidebar-top-bar">
+              <!-- Monogram Gradient Badge -->
+              <div class="brand-monogram-box">
+                <span class="monogram-text">MB</span>
+              </div>
+
+              <!-- Live Project Availability Pill -->
+              <div class="status-pill" title="Open for roles and internships">
+                <span class="pulse-emerald"></span>
+                <span class="status-text font-mono">Available for projects</span>
+              </div>
+            </div>
+
+            <!-- Profile Image Card with Futuristic Glow Frame -->
+            <div class="profile-card-container">
+              <div class="profile-frame">
+                <picture>
+                  <source srcset="assets/images/profile.webp" type="image/webp">
+                  <img src="assets/images/profile.jpg" alt="Mahesh Basarkhoda" class="profile-img" width="192" height="224"
+                    loading="eager">
+                </picture>
+              </div>
+              <div class="profile-badge-pill">
+                <span class="badge-tag font-mono">CSE • DATA SCIENCE</span>
+              </div>
+            </div>
+
+            <!-- Identity & Roles -->
+            <div class="sidebar-identity">
+              <h2 class="sidebar-name">Mahesh Basarkhoda</h2>
+              <p class="sidebar-subtitle">Backend Developer • Data Science</p>
+              <p class="sidebar-institution font-mono">MVJ College of Engineering, Bengaluru</p>
+            </div>
+
+            <!-- Key Metadata Rows -->
+            <div class="sidebar-meta-list">
+              <a href="mailto:maheshbasarakod05@gmail.com" class="meta-row meta-link group" title="Send email">
+                <div class="meta-icon-box bg-primary-10 text-primary">
+                  <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <span class="meta-val group-hover:underline">maheshbasarakod05@gmail.com</span>
+              </a>
+
+              <div class="meta-row">
+                <div class="meta-icon-box bg-secondary-10 text-secondary">
+                  <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <span class="meta-val">Bengaluru, India</span>
+              </div>
+            </div>
+
+            <!-- Social Icon Channels -->
+            <div class="sidebar-socials">
+              <a href="https://www.linkedin.com/in/mahesh-gouda-3745a0323/" target="_blank" rel="noopener noreferrer"
+                class="social-circle" title="LinkedIn Profile" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </a>
+
+              <a href="https://github.com/maheshgouda05" target="_blank" rel="noopener noreferrer" class="social-circle"
+                title="GitHub Profile" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                </svg>
+              </a>
+
+              <a href="https://wa.me/919964073064" target="_blank" rel="noopener noreferrer" class="social-circle"
+                title="WhatsApp Direct" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.07c-.24.68-1.39 1.3-1.92 1.38-.49.08-1.12.11-3.62-.91-3.19-1.31-5.23-4.57-5.39-4.78-.16-.21-1.3-1.73-1.3-3.3 0-1.57.82-2.34 1.11-2.66.29-.32.64-.4.85-.4.21 0 .43.01.62.01.2 0 .47-.08.73.56.27.67.92 2.27 1 2.43.08.17.13.36.03.57-.1.21-.16.34-.31.52-.16.18-.34.4-.48.54-.16.16-.33.33-.14.65.19.32.84 1.38 1.8 2.24 1.24 1.1 2.28 1.44 2.61 1.6.32.16.51.13.7-.08.19-.21.82-.96 1.04-1.28.22-.32.44-.27.73-.16.29.11 1.86.88 2.18 1.04.32.16.54.24.62.38.08.14.08.82-.16 1.5z" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Bottom Action CTA -->
+            <a href="#contact" class="sidebar-cta-btn group">
+              <span class="cta-label">Initiate Connect</span>
+              <div class="cta-arrow-box group-hover:scale-110">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </div>
+            </a>
+          </aside>
+        </div>
       </div>
     </section>
 
