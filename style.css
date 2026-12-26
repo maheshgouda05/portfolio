@@ -1768,3 +1768,19 @@ img, picture {
     grid-template-columns: 0.95fr 1.05fr;
   }
 }
+
+/* Portfolio project and contact usability */
+.project-card[hidden] { display: none !important; }
+.project-card-header { flex-wrap: wrap; }
+.project-meta-line { min-width: 0; }
+.project-card .featured-badge { white-space: normal; }
+.project-source-status { color: var(--text-muted); font-size: 0.84rem; font-weight: 500; }
+.form-send-link { margin-top: 0.75rem; width: fit-content; }
+.form-feedback-box p { margin-top: 0.4rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--primary-blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+}

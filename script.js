@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'Backend Systems & REST APIs',
     'Computer Vision with OpenCV',
     'Database Architecture & Analytics',
-    'Autonomous AI & Smart Solutions'
+    'Generative AI & Agentic Workflows'
   ];
 
   if (roleTypewriterElem && !prefersReducedMotion) {
@@ -207,32 +207,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterTabs = document.querySelectorAll('.filter-tab');
   const projectCards = document.querySelectorAll('.project-card');
 
+  const allProjectsTab = document.querySelector('.filter-tab[data-filter="all"]');
+  if (allProjectsTab) allProjectsTab.textContent = `All Projects (${projectCards.length})`;
+
   filterTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      filterTabs.forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      const filterCategory = tab.getAttribute('data-filter') || 'all';
-
+      filterTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-pressed', String(active));
+      });
+      const filterCategory = tab.dataset.filter || 'all';
       projectCards.forEach((card) => {
-        const cardCategory = card.getAttribute('data-category') || '';
-        if (filterCategory === 'all' || cardCategory.includes(filterCategory)) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 10);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(8px)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 200);
-        }
+        const categories = (card.dataset.category || '').split(/\s+/);
+        const visible = filterCategory === 'all' || categories.includes(filterCategory);
+        card.hidden = !visible;
+        if (visible) card.classList.add('revealed');
       });
     });
   });
-
 
   // ==========================================================================
   // 6. 1-Click Clipboard Copy with Feedback Tooltips
@@ -284,8 +277,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   inquiryButtons.forEach((pill) => {
     pill.addEventListener('click', () => {
-      inquiryButtons.forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
+      inquiryButtons.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle('active', active);
+        p.setAttribute('aria-pressed', String(active));
+      });
       if (inquiryInput) {
         inquiryInput.value = pill.getAttribute('data-val') || 'General Discussion';
       }
@@ -326,16 +322,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const mailtoUrl = `mailto:maheshbasarakod05@gmail.com?subject=${mailSubject}&body=${mailBody}`;
 
       formFeedback.className = 'form-feedback-box success';
-      formFeedback.innerHTML = `
-        <strong>✓ Thank you, ${name}! Your message is prepared.</strong><br>
-        <span style="font-size: 0.82rem; opacity: 0.95; display: inline-block; margin-top: 4px;">
-          Click the button below to send directly via your mail client to <strong>maheshbasarakod05@gmail.com</strong>:
-        </span><br>
-        <a href="${mailtoUrl}" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 18px; background: #2563eb; color: #ffffff; font-weight: 600; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">
-          <span>Open Email Client &amp; Send</span>
-          <span>↗</span>
-        </a>
-      `;
+      // Construct feedback safely; names and other visitor input are never interpreted as HTML.
+      const confirmation = document.createElement('strong');
+      confirmation.textContent = `Thank you, ${name}! Your email is ready to send.`;
+      const explanation = document.createElement('p');
+      explanation.textContent = 'Open your email client to review and send the message.';
+      const sendLink = document.createElement('a');
+      sendLink.href = mailtoUrl;
+      sendLink.className = 'btn-primary form-send-link';
+      sendLink.textContent = 'Open Email Client & Send ↗';
+      formFeedback.replaceChildren(confirmation, explanation, sendLink);
       formFeedback.style.display = 'block';
     });
   }
@@ -345,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8. Scroll Reveal Animations (GPU Accelerated)
   // ==========================================================================
   const cardsToReveal = document.querySelectorAll(
-    '.glass-card, .hero-bio-lead, .hero-pills-wrap, .hero-actions-row'
+    '.glass-card:not(.project-card)'
   );
 
   cardsToReveal.forEach((el) => el.classList.add('reveal-on-scroll'));
